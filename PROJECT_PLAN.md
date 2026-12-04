@@ -52,6 +52,7 @@ The primary target users are the students of the University of Rio Grande.
 
 ### Database Table 1
 | Table                 | Events      |
+| :---                  |    :---:    |
 | Primary Key           | EventID     |
 | Text Field            | Name        |
 | Date Field            | Date        |
