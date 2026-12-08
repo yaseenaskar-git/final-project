@@ -1,1 +1,77 @@
-# final-project
+# final-project Documentation
+
+## Project structure, initialization, and dependencies 
+
+The project will be split into 2 main folders, frontend and backend, both in one repository. 
+
+Frontend dependencies:
+
+- vite and react
+```npm create vite@latest . -- --template react```
+
+Backend dependencies:
+
+## Implementation decision
+
+After the planning was complete, it was decided to add additional features to implement authentication and authorization.
+
+1. New user: Departments
+Departments in the University of Rio Grande that can create, edit, and delete events. 
+
+User story: As a Department representative, I want to be able to create, edit, and delete events so that the students of the University of Rio Grande can stay informed about the events of my department.
+
+2. Additional routes
+- Department login page
+
+    localhost:5173/home/login
+
+Departments will be able to sign in with username and password. For now, these will be predetermined and a stretch goal can be allowing an Departments to change their passwords.
+
+- Department page (exactly like the normal homepage with the addition of the create event, edit event, and delete events button)
+
+    localhost:5173/home/department
+
+In this page, the events list, date selector, and filter functionality will be exactly like the students home page. The create event button will bring a pop up allowing for an event to be added. The edit button will bring a pop up with a list of the events tied to that department, for the department to click on the event they want to edit and be able to edit it. The delete event button will bring a pop up with a list of the events tied to that department for in addition to a trash icon on the event card for the department to delete an event.
+
+Then finally, there will be a button for logging out.
+
+3. Additions to Database 
+
+| Table                 | Events      |
+| :---                  |    :---:    |
+| Primary Key           | EventID     |
+| Foreign Key           | DepartmentID |
+| Foreing Key           | CategoryID  |
+| Text Field            | Name        |
+| Date Field            | Date        |
+| Time Field            | Time        |
+| Short text Field      | Location    |
+
+
+| Table                 | Department         |
+| :---                  |    :---:           |
+| Primary Key           | DepartmentID       |
+| Short text            | Username           |
+| Hash                  | PasswordHash       |
+
+| Table                 | Categories         |
+| :---                  |    :---:           |
+| Primary Key           | CategoryID         |
+| Foreign Key           | DepartmentID       |
+| Short text            | Category Name      |
+
+4. Additional API endpoints
+
+Possible options:
+- POST /api/auth/login
+- POST /api/events
+- PUT /api/events/:id
+- DELETE /api/events/:id
+
+## Development order
+1. Build the student homepage components.
+2. Builfing student homepage
+3. Build the department login page.
+4. Build the department dashboard using reusable components.
+5. Implement React Router and connect the pages.
+6. Add functionality.

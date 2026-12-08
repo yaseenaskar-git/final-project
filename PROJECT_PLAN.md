@@ -90,3 +90,4 @@ Home → View events list → Attends event
 >One technical functionality is making sure the filters do not reset when the date changes. A solution to this problem could be storing selected filters in React state so that changing dates doesn't reset them.
 
 > Another technical functionality risk is the frontend not being able to retrieve events from the database. This will be tested via the GET API endpoint.
+
