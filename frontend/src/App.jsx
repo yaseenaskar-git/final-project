@@ -1,8 +1,6 @@
 import "./App.css"
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Home from "./pages/home"
-import Login from "./pages/login"
-import DeptDashboard from "./pages/deptDashboard"
+import { BrowserRouter } from "react-router-dom";
+import EventRoutes from "./routes/AppRoutes";
 
 function App() {
   
@@ -10,12 +8,8 @@ function App() {
     <BrowserRouter>
       {/* Navigation links (optional, stays visible on all pages) */}
 
-      {/* Page switching area */}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/deptdashboard" element={<DeptDashboard />} />
-      </Routes>
+      {/* Page switching component */}
+      <EventRoutes />
     </BrowserRouter>
   )
 }
