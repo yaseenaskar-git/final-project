@@ -1,6 +1,6 @@
 /*components styling*/
 
-.DeptLogin{
+.DeptLoginLink{
     width: 160px;
     height: 40px;
     
@@ -48,13 +48,11 @@
     margin: 3px;
 }
 
-
 .DeleteEvent{
     width: 120px;
     height: 40px;
     margin: 3px;
 }
-
 
 .EditEvent{
     width: 120px;
@@ -62,11 +60,14 @@
     margin: 3px;
 }
 
-
 .CreateEvent img,
 .EditEvent img,
 .DeleteEvent img {
     width: 12px;
     height: 12px;
     object-fit: contain;
+}
+
+.footer{
+    padding: 20px;
 }

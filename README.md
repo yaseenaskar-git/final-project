@@ -63,6 +63,9 @@ Then finally, there will be a button for logging out.
 | Foreign Key           | DepartmentID       |
 | Short text            | Category Name      |
 
+Given that the application is to be published to the cloud, a implementation decision was made to use 
+POSTGRE
+
 4. Additional API endpoints
 
 Possible options:
