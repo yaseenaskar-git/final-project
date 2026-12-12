@@ -2,7 +2,7 @@
 function EventCard(props) {
     return(
         //JSX uses className not class
-        <div className="eventcard">     
+        <div className="eventCard">     
             <p>{props.name}</p>
             <p>Date: {props.date}</p>
             <p>Time: {props.time}</p>

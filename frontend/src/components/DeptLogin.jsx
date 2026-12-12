@@ -1,7 +1,7 @@
 
 function DeptLogin(){
     return (
-        <button>Department Login</button>
+        <button className="deptLogin">Department Login</button>
     )
 }
 

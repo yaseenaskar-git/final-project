@@ -24,20 +24,20 @@ function MonthFront(){
 
 function WeekBack(){
     return (
-        <button>{"<"}</button>
+        <button className="weekBack">{"<"}</button>
     )
 
 }
 
 function WeekFront(){
     return(
-        <button>{">"}</button>
+        <button className="weekFront">{">"}</button>
     )
 }
 
 function DayBlocks(props){
     return(
-        <button>
+        <button className="dayBlocks">
             <p>{props.day}</p>
             <p>{props.monthAndDay}</p>
         </button>
@@ -65,9 +65,10 @@ function Calendar(){
             <CurrentDate />
             <MonthBack />
             <WeekBack />
+            <CalendarGrid />
             <MonthFront />
             <WeekFront />
-            <CalendarGrid />
+            
         </>
     )
 }
