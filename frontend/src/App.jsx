@@ -1,23 +1,22 @@
-import EventsAtRio from "./components/Header"
-import DeptLogin from "./components/DeptLogin"
-import FilterButton from "./components/FilterButton"
-import Calendar from "./components/Calendar"
-import EventList from "./components/EventList"
 import "./App.css"
-import EventsFooter from "./components/footer"
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/home"
+import Login from "./pages/login"
+import DeptDashboard from "./pages/deptDashboard"
 
 function App() {
   
   return (
-    // using jsx fragments to keep everything inside one parent element
-    <main className="app">
-      <EventsAtRio />
-      <DeptLogin />
-      <FilterButton />
-      <Calendar  />
-      <EventList />
-      <EventsFooter />
-    </ main>
+    <BrowserRouter>
+      {/* Navigation links (optional, stays visible on all pages) */}
+
+      {/* Page switching area */}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/deptdashboard" element={<DeptDashboard />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
 

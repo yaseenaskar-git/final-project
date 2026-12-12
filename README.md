@@ -9,6 +9,9 @@ Frontend dependencies:
 - vite and react
 ```npm create vite@latest . -- --template react```
 
+- react router
+```npm install react-router-dom```
+
 Backend dependencies:
 
 ## Implementation decision
