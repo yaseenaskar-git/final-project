@@ -2,7 +2,7 @@ import filter from "../assets/filter.png"
 
 function FilterButton(){
     return (
-        <button className="filterButton">
+        <button className="FilterButton">
             <img src={filter} alt="Filter icon"></img>
             Filter Events
         </button>

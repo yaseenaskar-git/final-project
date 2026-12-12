@@ -1,38 +1,39 @@
 /*components styling*/
 
-.deptLogin{
+.DeptLogin{
     width: 160px;
     height: 40px;
+    
 }
 
-.filterButton{
+.FilterButton{
     width: 120px;
     height: 40px;
     margin: 3px;
 }
 
-.filterButton img{
+.FilterButton img{
     width: 15px;
     height: 13px;
 }
 
 
-.weekFront{
+.WeekFront{
     margin: 3px;
 }
 
 
-.weekBack{
+.WeekBack{
     margin: 3px;
 }
 
-.dayBlocks {
+.DayBlocks {
     width: 80px;
     height: 40px;
     margin: 3px;
 }
 
-.eventCard{
+.EventCard{
     color: black;
     border-style: solid;
     border-color: black;
@@ -41,3 +42,20 @@
     margin: 5px;
 }
 
+.CreateEvent{
+    width: 120px;
+    height: 40px;
+    margin: 3px;
+};
+
+.DeleteEvent{
+    width: 120px;
+    height: 40px;
+    margin: 3px;
+};
+
+.EditEvent{
+    width: 120px;
+    height: 40px;
+    margin: 3px;
+};
