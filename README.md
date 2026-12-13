@@ -1,123 +1,323 @@
-# final-project Documentation
+# Events At Rio
 
-## Project structure, initialization, and dependencies 
+## 1. Project Overview
 
-The project will be split into 2 main folders, frontend and backend, both in one repository. 
+**Events At Rio** is a web application designed to help students at the University of Rio Grande stay informed about campus events in one centralized location.
 
-Frontend dependencies:
+The initial version focuses on athletics events. Students can browse events by date and filter them by athletic category. The Athletics Department can log in to manage events through a dedicated dashboard.
 
-- vite and react
-```npm create vite@latest . -- --template react```
+The application uses a React frontend, an Express backend, and a Supabase PostgreSQL database.
 
-- react router
-```npm install react-router-dom```
+## 2. Features
 
-Backend dependencies:
+### Student Features
+- View scheduled athletics events.
+- Navigate between calendar dates and months.
+- Filter events by athletic category.
+- View event information, including name, date, time, location, and category.
+- Receive a message when no events match the selected date and category.
 
-```npm install express cors dotenv```
+### Department Features
+- Secure department login.
+- Dedicated department dashboard.
+- Create new athletics events.
+- Edit existing events.
+- Delete events.
+- Filter events by category.
+- Log out of the department account.
 
-```npm install jsonwebtoken bcryptjs```
+### Authentication and Authorization
+- Department passwords are stored as bcrypt hashes.
+- Successful login generates a JSON Web Token (JWT).
+- JWT tokens are used to authenticate protected API requests.
+- Creating, editing, and deleting events require authentication.
+- Students can view events without logging in.
 
-Required environmental variables:
-1. backend/.env.example
+## 3. Technologies Used
+
+### Frontend
+- React
+- JavaScript
+- Vite
+- React Router
+- CSS
+
+### Backend
+- Node.js
+- Express.js
+- CORS
+- dotenv
+- JSON Web Token (jsonwebtoken)
+- bcryptjs
+- Supabase JavaScript Client
+
+### Database
+- Supabase
+- PostgreSQL
+
+### Development and Testing
+- Visual Studio Code
+- Git and GitHub
+- Postman
+
+## 4. Project Structure
+
+The application is organized into two main folders within one repository.
+
+```text
+final-project/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── routes/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   └── main.jsx
+│   ├── .env.example
+│   └── package.json
+│
+├── backend/
+│   ├── .env.example
+│   ├── server.js
+│   ├── supabaseClient.js
+│   └── package.json
+│
+├── .gitignore
+└── README.md
+```
+
+The frontend handles the user interface and communicates with the backend through HTTP requests.
+
+The backend handles API requests, authentication, authorization, and communication with the database.
+
+## 5. Database Structure
+
+The application uses Supabase PostgreSQL for persistent data storage.
+
+### Events Table
+
+| Column | Description |
+|---|---|
+| id | Primary key |
+| name | Event name |
+| category | Athletics category |
+| date | Event date |
+| time | Event time |
+| location | Event location |
+| created_at | Record creation timestamp |
+
+### Departments Table
+
+| Column | Description |
+|---|---|
+| id | Primary key |
+| name | Department name |
+| username | Department login username |
+| password_hash | Bcrypt password hash |
+| created_at | Record creation timestamp |
+
+### Athletics Categories
+
+The initial application supports the following categories:
+
+1. Men's Soccer
+2. Men's Soccer JV
+3. Women's Soccer
+4. Women's Basketball
+5. Women's Basketball JV
+6. Men's Basketball
+7. Men's Basketball JV
+8. Softball
+9. Baseball
+10. Volleyball
+11. Rugby
+12. Football
+
+Categories are currently stored directly in the Events table.
+
+## 6. API Documentation
+
+The Express backend runs locally on port 5000.
+
+### Health Check
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Checks whether the backend is running. |
+
+### Authentication
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| POST | `/api/login` | Authenticates a department and returns a JWT. | Not required |
+
+### Events
+
+| Method | Endpoint | Description | Authentication |
+|---|---|---|---|
+| GET | `/api/events` | Retrieves events. | Not required |
+| POST | `/api/events` | Creates an event. | Required |
+| PUT | `/api/events/:id` | Updates an existing event. | Required |
+| DELETE | `/api/events/:id` | Deletes an existing event. | Required |
+
+Protected endpoints require a valid JWT in the Authorization header:
+
+```text
+Authorization: Bearer YOUR_TOKEN
+```
+
+## 7. Authentication and Authorization
+
+Department representatives authenticate through the department login page.
+
+When valid credentials are submitted:
+
+1. The backend retrieves the department account from Supabase.
+2. bcrypt compares the submitted password against the stored password hash.
+3. If authentication succeeds, the backend generates a JWT.
+4. The frontend stores the token in sessionStorage.
+5. Protected requests include the token in the Authorization header.
+6. The backend verifies the token before allowing protected operations.
+
+The department dashboard is also protected through a React route guard.
+
+The backend performs the actual authorization checks, so hiding dashboard functionality in the frontend alone does not provide security.
+
+## 8. Installation and Setup
+
+### Prerequisites
+
+Install the following:
+
+- Node.js
+- npm
+- Git
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/yaseenaskar-git/final-project.git
+cd final-project
+```
+
+### Install Frontend Dependencies
+
+```bash
+cd frontend
+npm install
+```
+
+### Install Backend Dependencies
+
+Open another terminal:
+
+```bash
+cd backend
+npm install
+```
+
+### Configure Environment Variables
+
+Create a `.env` file inside the backend folder using `.env.example` as a template.
+
+Backend `.env`:
+
+```env
 SUPABASE_URL=
 SUPABASE_SECRET_KEY=
 JWT_SECRET=
+```
 
-2. frontend/.env.example
-VITE_API_URL=
+Create another `.env` file inside the frontend folder.
 
-## Implementation decisions
+Frontend `.env`:
 
-After the planning was complete, it was decided to add additional features to implement authentication and authorization.
+```env
+VITE_API_URL=http://localhost:5000
+```
 
-1. New user: Departments
-Departments in the University of Rio Grande that can create, edit, and delete events. 
+Replace the empty values with the appropriate configuration.
 
-User story: As a Department representative, I want to be able to create, edit, and delete events so that the students of the University of Rio Grande can stay informed about the events of my department.
+**Important:** Never commit actual `.env` files or secret keys to GitHub.
 
-2. Additional routes
-- Department login page
+The `.env.example` files are templates and should not contain real credentials.
 
-    localhost:5173/home/login
+## 9. Running the Application
 
-Departments will be able to sign in with username and password. For now, these will be predetermined and a stretch goal can be allowing an Departments to change their passwords.
+Both the frontend and backend must be running simultaneously.
 
-- Department page (exactly like the normal homepage with the addition of the create event, edit event, and delete events button)
+### Start the Backend
 
-    localhost:5173/home/department
+From the backend folder:
 
-In this page, the events list, date selector, and filter functionality will be exactly like the students home page. The create event button will bring a pop up allowing for an event to be added. The edit button will bring a pop up with a list of the events tied to that department, for the department to click on the event they want to edit and be able to edit it. The delete event button will bring a pop up with a list of the events tied to that department for in addition to a trash icon on the event card for the department to delete an event.
+```bash
+npm run dev
+```
 
-Then finally, there will be a button for logging out.
+The backend runs locally at:
 
-3. Additions to Database 
+```text
+http://localhost:5000
+```
 
-| Table                 | Events      |
-| :---                  |    :---:    |
-| Primary Key           | EventID     |
-| Foreign Key           | DepartmentID |
-| Foreing Key           | CategoryID  |
-| Text Field            | Name        |
-| Date Field            | Date        |
-| Time Field            | Time        |
-| Short text Field      | Location    |
+### Start the Frontend
 
+From the frontend folder:
 
-| Table                 | Department         |
-| :---                  |    :---:           |
-| Primary Key           | DepartmentID       |
-| Short text            | Username           |
-| Hash                  | PasswordHash       |
+```bash
+npm run dev
+```
 
-| Table                 | Categories         |
-| :---                  |    :---:           |
-| Primary Key           | CategoryID         |
-| Foreign Key           | DepartmentID       |
-| Short text            | Category Name      |
+The frontend runs locally at:
 
-In implementation, I decided to go with POSTGREsql given that I need to upload our project to the cloud.
+```text
+http://localhost:5173
+```
 
-4. Additional API endpoints
+Open the frontend address in your browser to access the application.
 
-Possible options:
-- POST /api/auth/login
-- POST /api/events
-- PUT /api/events/:id
-- DELETE /api/events/:id
+## 10. Application Routes
 
-## Development order
-### Frontend
-1. Build the student homepage components.
-2. Builfing student homepage
-3. Build the department login page.
-4. Build the department dashboard using reusable components.
-5. Implement React Router and connect the pages.
-6. Add functionality.
+The frontend uses React Router to navigate between pages.
 
-### Backedn
-1. Express server setup.
-2. Supabase database setup.
-3. Create the Events database table.
-4. GET endpoint — retrieve events.
-5. POST endpoint — create events.
-6. PUT endpoint — edit events.
-7. DELETE endpoint — delete events.
-8. Connect React to the API.
-9. Authentication and authorization.
-10. Deployment.
+| Route | Page | Access |
+|---|---|---|
+| `/` | Student Homepage | Public |
+| `/login` | Department Login | Public |
+| `/deptdashboard` | Department Dashboard | Protected |
 
-## Currnt issues to be fixed 
-**Month Navigation Date Overflow:**
+Unauthenticated users attempting to access the department dashboard are redirected to the login page.
 
-The calendar's month navigation currently uses JavaScript's `Date.setMonth()` method. This method preserves the selected day of the month when navigating between months.
+## 11. Future Improvements
 
-However, months have different numbers of days. When navigating from a date such as January 31 to February, the selected date may overflow into March because February does not have 31 days.
+Potential future improvements include:
 
-This issue has been identified but is not currently prioritized for the MVP.
+- Support for additional university departments.
+- Multiple category filtering.
+- Search events by name or keywords.
+- Department password management.
+- Event notifications.
+- Ticket purchasing.
+- Additional event details.
 
-**Filter Functionality – Current Limitations**
+These features are outside the scope of the initial MVP.
 
-- Users can select only one event category at a time. Multiple category selections are not currently supported.
-- The Athletics Department is currently the only department included in the MVP. Therefore, selecting "All Athletics Events" does not display a red "FILTER ON" indicator.
-- When additional departments are introduced, selecting "All Athletics Events" will technically represent an active department filter, even though the current interface does not display the "FILTER ON" indicator for this selection.
+## 12. Project Goals
+
+The primary goal of Events At Rio is to provide University of Rio Grande students with a centralized location for campus event information.
+
+The project also demonstrates full-stack web development concepts, including:
+
+- React components and state management.
+- Frontend routing.
+- HTTP requests and REST API endpoints.
+- Express backend development.
+- PostgreSQL database integration.
+- Authentication and authorization.
+- CRUD operations.
+- Persistent data storage.
+- Environment variable management.
