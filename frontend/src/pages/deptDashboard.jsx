@@ -3,9 +3,9 @@ import { useNavigate } from "react-router-dom";
 
 import EventsAtRio from "../components/Header";
 import EventsFooter from "../components/Footer";
-import CreateEvent from "../components/CreateEvent";
-import EditEvent from "../components/EditEvent";
-import DeleteEvent from "../components/DeleteEvent";
+import CreateEvent from "../components/createEvent";
+import EditEvent from "../components/editEvent";
+import DeleteEvent from "../components/deleteEvent";
 import EventsCalendar from "../components/EventsCalendar";
 import FilterButton from "../components/FilterButton";
 
