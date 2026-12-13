@@ -1,8 +1,7 @@
 import EventsAtRio from "../components/Header"
 import DeptLogin from "../components/DeptLogin"
 import FilterButton from "../components/FilterButton"
-import Calendar from "../components/Calendar"
-import EventList from "../components/EventList"
+import EventsCalendar from "../components/EventsCalendar";
 import EventsFooter from "../components/footer"
 import "../App.css"
 
@@ -13,8 +12,7 @@ function Home() {
       <EventsAtRio />
       <DeptLogin />
       <FilterButton />
-      <Calendar  />
-      <EventList />
+      <EventsCalendar />
       <EventsFooter />
     </main>
   )

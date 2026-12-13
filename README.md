@@ -63,9 +63,6 @@ Then finally, there will be a button for logging out.
 | Foreign Key           | DepartmentID       |
 | Short text            | Category Name      |
 
-Given that the application is to be published to the cloud, a implementation decision was made to use 
-POSTGRE
-
 4. Additional API endpoints
 
 Possible options:
@@ -81,3 +78,12 @@ Possible options:
 4. Build the department dashboard using reusable components.
 5. Implement React Router and connect the pages.
 6. Add functionality.
+
+## Currnt issues to be fixed 
+**Month Navigation Date Overflow:**
+
+The calendar's month navigation currently uses JavaScript's `Date.setMonth()` method. This method preserves the selected day of the month when navigating between months.
+
+However, months have different numbers of days. When navigating from a date such as January 31 to February, the selected date may overflow into March because February does not have 31 days.
+
+This issue has been identified but is not currently prioritized for the MVP.
