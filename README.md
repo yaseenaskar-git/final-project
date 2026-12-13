@@ -14,6 +14,8 @@ Frontend dependencies:
 
 Backend dependencies:
 
+```npm install express cors dotenv```
+
 ## Implementation decision
 
 After the planning was complete, it was decided to add additional features to implement authentication and authorization.
