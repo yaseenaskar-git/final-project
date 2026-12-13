@@ -40,19 +40,37 @@ function EditEvent(props) {
         }
     }
 
-    function handleSubmit(event) {
-        event.preventDefault();
+    async function handleSubmit(event) {
+    event.preventDefault();
 
-        const updatedEvent = {
-            id: Number(selectedEventId),
-            name: name,
-            category: category,
-            date: date,
-            time: time,
-            location: location
-        };
+    try {
+        const response = await fetch(
+            `http://localhost:5000/api/events/${selectedEventId}`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name,
+                    category,
+                    date,
+                    time,
+                    location
+                })
+            }
+        );
 
-        props.onUpdateEvent(updatedEvent);
+        const updatedEvent = await response.json();
+
+        if (!response.ok) {
+            throw new Error(updatedEvent.error || "Could not update event.");
+        }
+
+        props.onUpdateEvent({
+            ...updatedEvent,
+            time: updatedEvent.time.slice(0, 5)
+        });
 
         setSelectedEventId("");
         setName("");
@@ -61,7 +79,12 @@ function EditEvent(props) {
         setTime("");
         setLocation("");
         setIsOpen(false);
+
+    } catch (error) {
+        console.error("Error updating event:", error);
+        alert(error.message);
     }
+}
 
     return (
         <div className="EditEventContainer">

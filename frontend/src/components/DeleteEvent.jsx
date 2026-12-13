@@ -4,17 +4,36 @@ function DeleteEvent(props) {
     const [isOpen, setIsOpen] = useState(false);
     const [selectedEventId, setSelectedEventId] = useState("");
 
-    function handleDelete(event) {
+    async function handleDelete(event) {
         event.preventDefault();
 
         if (!selectedEventId) {
             return;
         }
 
-        props.onDeleteEvent(Number(selectedEventId));
+        try {
+            const response = await fetch(
+                `http://localhost:5000/api/events/${selectedEventId}`,
+                {
+                    method: "DELETE"
+                }
+            );
 
-        setSelectedEventId("");
-        setIsOpen(false);
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.error || "Could not delete event.");
+            }
+
+            props.onDeleteEvent(Number(selectedEventId));
+
+            setSelectedEventId("");
+            setIsOpen(false);
+
+        } catch (error) {
+            console.error("Error deleting event:", error);
+            alert(error.message);
+        }
     }
 
     return (

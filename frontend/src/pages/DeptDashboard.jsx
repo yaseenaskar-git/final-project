@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import EventsAtRio from "../components/Header";
 import EventsFooter from "../components/footer";
@@ -13,10 +13,26 @@ import "../App.css";
 
 function DeptDashboard() {
 
-    const [events, setEvents] = useState(initialEvents);
+    const [events, setEvents] = useState([]);
     const [selectedCategory, setSelectedCategory] = useState(
         "All Athletics Events"
     );
+
+    useEffect(() => {
+    fetch("http://localhost:5000/api/events")
+        .then(response => response.json())
+        .then(data => {
+            const formattedEvents = data.map(event => ({
+                ...event,
+                time: event.time.slice(0, 5)
+            }));
+
+            setEvents(formattedEvents);
+        })
+        .catch(error => {
+            console.error("Error retrieving events:", error);
+        });
+}, []);
 
     function addEvent(newEvent) {
         setEvents(function(previousEvents) {

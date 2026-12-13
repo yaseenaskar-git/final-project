@@ -25,29 +25,59 @@ function CreateEvent(props) {
     const [time, setTime] = useState("");
     const [location, setLocation] = useState("");
 
-    function handleSubmit(event) {
+    const [error, setError] = useState("");
+    const [isSaving, setIsSaving] = useState(false);
+
+    async function handleSubmit(event) {
         event.preventDefault();
 
+        setError("");
+        setIsSaving(true);
+
         const newEvent = {
-            id: Date.now(),
-            name: name,
-            category: category,
-            date: date,
-            time: time,
-            location: location
+            name,
+            category,
+            date,
+            time,
+            location
         };
 
-        props.onAddEvent(newEvent);
+        try {
+            const response = await fetch("http://localhost:5000/api/events", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(newEvent)
+            });
 
-        // Clear the form
-        setName("");
-        setCategory("");
-        setDate("");
-        setTime("");
-        setLocation("");
+            const savedEvent = await response.json();
 
-        // Close the form
-        setIsOpen(false);
+            if (!response.ok) {
+                throw new Error(savedEvent.error || "Could not save event.");
+            }
+
+            // Add the event returned by Supabase to React state
+            props.onAddEvent({
+                ...savedEvent,
+                time: savedEvent.time.slice(0, 5)
+            });
+
+            // Clear the form
+            setName("");
+            setCategory("");
+            setDate("");
+            setTime("");
+            setLocation("");
+
+            // Close the form
+            setIsOpen(false);
+
+        } catch (error) {
+            setError(error.message);
+        } finally {
+            setIsSaving(false);
+        }
     }
 
     return (
@@ -119,11 +149,16 @@ function CreateEvent(props) {
                         required
                     />
 
-                    <button type="submit">Save Event</button>
+                    {error && <p className="FormError">{error}</p>}
+
+                    <button type="submit" disabled={isSaving}>
+                        {isSaving ? "Saving..." : "Save Event"}
+                    </button>
 
                     <button
                         type="button"
                         onClick={() => setIsOpen(false)}
+                        disabled={isSaving}
                     >
                         Cancel
                     </button>
