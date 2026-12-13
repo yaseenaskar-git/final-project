@@ -1,19 +1,15 @@
 import { useState } from "react";
 import Calendar from "./Calendar";
 import EventList from "./EventList";
-import FilterButton from "./FilterButton";
+import { initialEvents } from "./eventsData";
 
-function EventsCalendar() {
+function EventsCalendar(props) {
     const [selectedDate, setSelectedDate] = useState(new Date());
-    const [selectedCategory, setSelectedCategory] = useState("All Athletics Events");
+
+    const events = props.events || initialEvents;
 
     return (
         <div className="EventsCalendar">
-
-            <FilterButton
-                selectedCategory={selectedCategory}
-                setSelectedCategory={setSelectedCategory}
-            />
 
             <Calendar
                 selectedDate={selectedDate}
@@ -22,7 +18,8 @@ function EventsCalendar() {
 
             <EventList
                 selectedDate={selectedDate}
-                selectedCategory={selectedCategory}
+                selectedCategory={props.selectedCategory || "All Athletics Events"}
+                events={events}
             />
 
         </div>

@@ -19,15 +19,18 @@ const categories = [
 
 function FilterButton(props) {
     const [isOpen, setIsOpen] = useState(false);
-    const [draftCategory, setDraftCategory] = useState(props.selectedCategory);
-
-    function openDropdown() {
-        setDraftCategory(props.selectedCategory);
-        setIsOpen(true);
-    }
+    const [draftCategory, setDraftCategory] = useState(
+        props.selectedCategory
+    );
 
     function saveFilter() {
         props.setSelectedCategory(draftCategory);
+        setIsOpen(false);
+    }
+
+    function resetFilter() {
+        props.setSelectedCategory("All Athletics Events");
+        setDraftCategory("All Athletics Events");
         setIsOpen(false);
     }
 
@@ -36,13 +39,7 @@ function FilterButton(props) {
 
             <button
                 className="FilterButton"
-                onClick={() => {
-                    if (isOpen) {
-                        setIsOpen(false);
-                    } else {
-                        openDropdown();
-                    }
-                }}
+                onClick={() => setIsOpen(!isOpen)}
             >
                 <img src={filter} alt="Filter icon" />
                 Filter Events
@@ -61,6 +58,7 @@ function FilterButton(props) {
                         return (
                             <button
                                 key={category}
+                                type="button"
                                 className={
                                     draftCategory === category
                                         ? "CategorySelected"
@@ -74,10 +72,19 @@ function FilterButton(props) {
                     })}
 
                     <button
+                        type="button"
                         className="SaveFilter"
                         onClick={saveFilter}
                     >
                         Save Filter
+                    </button>
+
+                    <button
+                        type="button"
+                        className="ResetFilter"
+                        onClick={resetFilter}
+                    >
+                        Reset Filter
                     </button>
 
                 </div>

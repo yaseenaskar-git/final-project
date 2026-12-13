@@ -10,7 +10,6 @@ function Home() {
     <main className="app">
       <EventsAtRio />
       <DeptLogin />
-
       <EventsCalendar />
       <EventsFooter />
     </main>
