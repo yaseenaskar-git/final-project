@@ -16,6 +16,8 @@ Backend dependencies:
 
 ```npm install express cors dotenv```
 
+```npm install jsonwebtoken bcryptjs```
+
 ## Implementation decisions
 
 After the planning was complete, it was decided to add additional features to implement authentication and authorization.

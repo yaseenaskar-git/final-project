@@ -1,17 +1,29 @@
 // using react routes to create routes for different pages
 import { Routes, Route } from "react-router-dom";
-import Home from "../pages/home"
-import Login from "../pages/login"
-import DeptDashboard from "../pages/deptDashboard"
 
-function EventRoutes(){
+import Home from "../pages/home";
+import Login from "../pages/login";
+import DeptDashboard from "../pages/deptDashboard";
+import ProtectedRoute from "../components/ProtectedRoute";
+
+function EventRoutes() {
     return (
         <Routes>
+            {/* Public routes */}
             <Route path="/" element={<Home />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/deptdashboard" element={<DeptDashboard />} />
-      </Routes>
-    )
+
+            {/* Protected department route */}
+            <Route
+                path="/deptdashboard"
+                element={
+                    <ProtectedRoute>
+                        <DeptDashboard />
+                    </ProtectedRoute>
+                }
+            />
+        </Routes>
+    );
 }
 
-export default EventRoutes
+export default EventRoutes;

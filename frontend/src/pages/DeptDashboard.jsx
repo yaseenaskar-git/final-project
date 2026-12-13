@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 import EventsAtRio from "../components/Header";
 import EventsFooter from "../components/footer";
@@ -7,39 +8,43 @@ import EditEvent from "../components/EditEvent";
 import DeleteEvent from "../components/DeleteEvent";
 import EventsCalendar from "../components/EventsCalendar";
 import FilterButton from "../components/FilterButton";
-import { initialEvents } from "../components/eventsData";
 
 import "../App.css";
 
 function DeptDashboard() {
+
+    const navigate = useNavigate();
 
     const [events, setEvents] = useState([]);
     const [selectedCategory, setSelectedCategory] = useState(
         "All Athletics Events"
     );
 
+    // Retrieve events from backend
     useEffect(() => {
-    fetch("http://localhost:5000/api/events")
-        .then(response => response.json())
-        .then(data => {
-            const formattedEvents = data.map(event => ({
-                ...event,
-                time: event.time.slice(0, 5)
-            }));
+        fetch(fetch(`${import.meta.env.VITE_API_URL}/api/events`))
+            .then(response => response.json())
+            .then(data => {
+                const formattedEvents = data.map(event => ({
+                    ...event,
+                    time: event.time.slice(0, 5)
+                }));
 
-            setEvents(formattedEvents);
-        })
-        .catch(error => {
-            console.error("Error retrieving events:", error);
-        });
-}, []);
+                setEvents(formattedEvents);
+            })
+            .catch(error => {
+                console.error("Error retrieving events:", error);
+            });
+    }, []);
 
+    // Add event
     function addEvent(newEvent) {
         setEvents(function(previousEvents) {
             return [...previousEvents, newEvent];
         });
     }
 
+    // Update event
     function updateEvent(updatedEvent) {
         setEvents(function(previousEvents) {
             return previousEvents.map(function(event) {
@@ -50,13 +55,22 @@ function DeptDashboard() {
         });
     }
 
+    // Delete event
     function deleteEvent(eventId) {
-    setEvents(function(previousEvents) {
-        return previousEvents.filter(function(event) {
-            return event.id !== eventId;
+        setEvents(function(previousEvents) {
+            return previousEvents.filter(function(event) {
+                return event.id !== eventId;
+            });
         });
-    });
-}
+    }
+
+    // Logout
+    function handleLogout() {
+        sessionStorage.removeItem("token");
+        sessionStorage.removeItem("department");
+
+        navigate("/login");
+    }
 
     return (
         <main className="app">
@@ -81,6 +95,10 @@ function DeptDashboard() {
                     selectedCategory={selectedCategory}
                     setSelectedCategory={setSelectedCategory}
                 />
+
+                <button onClick={handleLogout}>
+                    Logout
+                </button>
 
             </div>
 

@@ -41,50 +41,53 @@ function EditEvent(props) {
     }
 
     async function handleSubmit(event) {
-    event.preventDefault();
+        event.preventDefault();
 
-    try {
-        const response = await fetch(
-            `http://localhost:5000/api/events/${selectedEventId}`,
-            {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    name,
-                    category,
-                    date,
-                    time,
-                    location
-                })
+        try {
+            const token = sessionStorage.getItem("token");
+
+            const response = await fetch(
+                `${import.meta.env.VITE_API_URL}/api/events/${selectedEventId}`,
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        name,
+                        category,
+                        date,
+                        time,
+                        location
+                    })
+                }
+            );
+
+            const updatedEvent = await response.json();
+
+            if (!response.ok) {
+                throw new Error(updatedEvent.error || "Could not update event.");
             }
-        );
 
-        const updatedEvent = await response.json();
+            props.onUpdateEvent({
+                ...updatedEvent,
+                time: updatedEvent.time.slice(0, 5)
+            });
 
-        if (!response.ok) {
-            throw new Error(updatedEvent.error || "Could not update event.");
+            setSelectedEventId("");
+            setName("");
+            setCategory("");
+            setDate("");
+            setTime("");
+            setLocation("");
+            setIsOpen(false);
+
+        } catch (error) {
+            console.error("Error updating event:", error);
+            alert(error.message);
         }
-
-        props.onUpdateEvent({
-            ...updatedEvent,
-            time: updatedEvent.time.slice(0, 5)
-        });
-
-        setSelectedEventId("");
-        setName("");
-        setCategory("");
-        setDate("");
-        setTime("");
-        setLocation("");
-        setIsOpen(false);
-
-    } catch (error) {
-        console.error("Error updating event:", error);
-        alert(error.message);
     }
-}
 
     return (
         <div className="EditEventContainer">

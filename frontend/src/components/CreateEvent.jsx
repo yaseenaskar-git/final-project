@@ -43,10 +43,13 @@ function CreateEvent(props) {
         };
 
         try {
-            const response = await fetch("http://localhost:5000/api/events", {
+            const token = sessionStorage.getItem("token");
+
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/events`, {
                 method: "POST",
                 headers: {
-                    "Content-Type": "application/json"
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
                 },
                 body: JSON.stringify(newEvent)
             });
@@ -57,20 +60,17 @@ function CreateEvent(props) {
                 throw new Error(savedEvent.error || "Could not save event.");
             }
 
-            // Add the event returned by Supabase to React state
             props.onAddEvent({
                 ...savedEvent,
                 time: savedEvent.time.slice(0, 5)
             });
 
-            // Clear the form
             setName("");
             setCategory("");
             setDate("");
             setTime("");
             setLocation("");
 
-            // Close the form
             setIsOpen(false);
 
         } catch (error) {
