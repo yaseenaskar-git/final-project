@@ -18,6 +18,15 @@ Backend dependencies:
 
 ```npm install jsonwebtoken bcryptjs```
 
+Required environmental variables:
+1. backend/.env.example
+SUPABASE_URL=
+SUPABASE_SECRET_KEY=
+JWT_SECRET=
+
+2. frontend/.env.example
+VITE_API_URL=
+
 ## Implementation decisions
 
 After the planning was complete, it was decided to add additional features to implement authentication and authorization.
