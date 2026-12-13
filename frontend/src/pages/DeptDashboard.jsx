@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import EventsAtRio from "../components/Header";
-import EventsFooter from "../components/footer";
+import EventsFooter from "../components/Footer";
 import CreateEvent from "../components/CreateEvent";
 import EditEvent from "../components/EditEvent";
 import DeleteEvent from "../components/DeleteEvent";

@@ -1,6 +1,6 @@
 import EventsAtRio from "../components/Header"
 import LoginForm from "../components/LoginForm"
-import EventsFooter from "../components/footer"
+import EventsFooter from "../components/Footer"
 import "../App.css"
 
 function Login() {

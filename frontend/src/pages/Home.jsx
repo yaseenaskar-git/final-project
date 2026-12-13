@@ -1,7 +1,7 @@
 import EventsAtRio from "../components/Header"
 import DeptLogin from "../components/DeptLogin"
 import EventsCalendar from "../components/EventsCalendar";
-import EventsFooter from "../components/footer"
+import EventsFooter from "../components/Footer"
 import "../App.css"
 
 function Home() {
