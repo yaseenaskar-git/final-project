@@ -87,3 +87,9 @@ The calendar's month navigation currently uses JavaScript's `Date.setMonth()` me
 However, months have different numbers of days. When navigating from a date such as January 31 to February, the selected date may overflow into March because February does not have 31 days.
 
 This issue has been identified but is not currently prioritized for the MVP.
+
+**Filter Functionality – Current Limitations**
+
+- Users can select only one event category at a time. Multiple category selections are not currently supported.
+- The Athletics Department is currently the only department included in the MVP. Therefore, selecting "All Athletics Events" does not display a red "FILTER ON" indicator.
+- When additional departments are introduced, selecting "All Athletics Events" will technically represent an active department filter, even though the current interface does not display the "FILTER ON" indicator for this selection.

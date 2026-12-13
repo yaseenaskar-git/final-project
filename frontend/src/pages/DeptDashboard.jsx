@@ -1,5 +1,4 @@
 import EventsAtRio from "../components/Header"
-import FilterButton from "../components/FilterButton"
 import EventsFooter from "../components/footer"
 import CreateEvent from "../components/createEvent"
 import EditEvent from "../components/editEvent"
@@ -15,7 +14,6 @@ function DeptDashboard() {
         <CreateEvent />
         <EditEvent />
         <DeleteEvent />
-        <FilterButton />
         <EventsCalendar />
         <EventsFooter />
     </main>
