@@ -16,7 +16,7 @@ Backend dependencies:
 
 ```npm install express cors dotenv```
 
-## Implementation decision
+## Implementation decisions
 
 After the planning was complete, it was decided to add additional features to implement authentication and authorization.
 
@@ -65,6 +65,8 @@ Then finally, there will be a button for logging out.
 | Foreign Key           | DepartmentID       |
 | Short text            | Category Name      |
 
+In implementation, I decided to go with POSTGREsql given that I need to upload our project to the cloud.
+
 4. Additional API endpoints
 
 Possible options:
@@ -74,12 +76,25 @@ Possible options:
 - DELETE /api/events/:id
 
 ## Development order
+### Frontend
 1. Build the student homepage components.
 2. Builfing student homepage
 3. Build the department login page.
 4. Build the department dashboard using reusable components.
 5. Implement React Router and connect the pages.
 6. Add functionality.
+
+### Backedn
+1. Express server setup.
+2. Supabase database setup.
+3. Create the Events database table.
+4. GET endpoint — retrieve events.
+5. POST endpoint — create events.
+6. PUT endpoint — edit events.
+7. DELETE endpoint — delete events.
+8. Connect React to the API.
+9. Authentication and authorization.
+10. Deployment.
 
 ## Currnt issues to be fixed 
 **Month Navigation Date Overflow:**
