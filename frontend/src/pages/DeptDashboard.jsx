@@ -22,7 +22,7 @@ function DeptDashboard() {
 
     // Retrieve events from backend
     useEffect(() => {
-        fetch(fetch(`${import.meta.env.VITE_API_URL}/api/events`))
+        fetch(`${import.meta.env.VITE_API_URL}/api/events`)
             .then(response => response.json())
             .then(data => {
                 const formattedEvents = data.map(event => ({

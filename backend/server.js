@@ -11,9 +11,10 @@ const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors({
-    origin: "http://localhost:5173",
-    "https://events-at-rio-frontend.onrender.com"
-    
+    origin: [
+        "http://localhost:5173",
+        "https://events-at-rio-frontend.onrender.com"
+    ]
 }));
 
 app.use(express.json());

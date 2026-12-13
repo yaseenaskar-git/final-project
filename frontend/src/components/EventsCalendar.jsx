@@ -1,12 +1,11 @@
 import { useState } from "react";
 import Calendar from "./Calendar";
 import EventList from "./EventList";
-import { initialEvents } from "./eventsData";
 
 function EventsCalendar(props) {
     const [selectedDate, setSelectedDate] = useState(new Date());
 
-    const events = props.events || initialEvents;
+    const events = props.events || [];
 
     return (
         <div className="EventsCalendar">
